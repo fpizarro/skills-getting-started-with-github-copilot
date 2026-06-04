@@ -19,20 +19,25 @@ document.addEventListener("DOMContentLoaded", () => {
         activityCard.className = "activity-card";
 
         const spotsLeft = details.max_participants - details.participants.length;
+        const availabilityText = spotsLeft > 0 ? `${spotsLeft} spots left` : "Full";
 
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
-          <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <p><strong>Availability:</strong> ${availabilityText}</p>
         `;
 
         activitiesList.appendChild(activityCard);
 
-        // Add option to select dropdown
+        // Add option to select dropdown; disable full activities
         const option = document.createElement("option");
         option.value = name;
         option.textContent = name;
+        if (spotsLeft <= 0) {
+          option.disabled = true;
+          option.textContent += " (Full)";
+        }
         activitySelect.appendChild(option);
       });
     } catch (error) {
